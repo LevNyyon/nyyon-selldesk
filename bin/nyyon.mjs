@@ -55,7 +55,7 @@ async function setup() {
   if (fs.existsSync(CONFIG_FILE)) fail('Already set up (nyyon.json exists). Start it with: node bin/nyyon.mjs start');
   console.log('\nYour sales desk and CRM, on this computer. A few questions:\n');
   const name = arg('name') || await ask('Your name:'), mail = email(arg('email') || await ask('Your email (your login):')), company = arg('company') || await ask('Your company:');
-  const desk = arg('desk') || await ask('What do you sell, to whom? Name your first desk (like "Customs brokers"):', { def: 'Sales' });
+  const desk = arg('desk') || await ask('What do you sell, to whom? Name your first desk (like "Dental practices"):', { def: 'Sales' });
   const zoom = arg('zoom') || (flag('yes') ? '' : await ask('Your Zoom meeting link for invites (Enter to skip):'));
   const pw = await S.createInstall({ name, email: mail, company, desk, zoom, whisper: arg('whisper') });
   fs.writeFileSync(path.join(dataDir(), 'first-login.txt'), `${mail}\n${pw}\n`, { mode: 0o600 });

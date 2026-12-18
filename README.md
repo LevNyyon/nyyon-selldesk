@@ -20,7 +20,7 @@ already have (Claude), and transcription runs on your own computer.
   meetings calendar, and an AI reading of every call: did a live person answer, was it the decision maker, did they want
   more.
 - **Your AI agent**: Claude Code or Claude desktop can read your desks ("what needs me today?", "how did Sam's calls go this
-  week?", "what did the Harbor lead say about pricing?").
+  week?", "what did the Bright Smile lead say about pricing?").
 
 ![The desk: a lead after a call, with the recording, the transcript and the outcome](docs/img/desk.png)
 
@@ -73,7 +73,7 @@ Everything on the /welcome page also works in Terminal:
 | Your mailbox (send, replies, meeting invites) | `node bin/nyyon.mjs mail` |
 | Texts from your Android phone | `node bin/nyyon.mjs texts` |
 | A teammate | `node bin/nyyon.mjs users add dana@yourcompany.com --name "Dana Smith"` |
-| Another desk (another product or market) | `node bin/nyyon.mjs desk add "Freight forwarders"` |
+| Another desk (another product or market) | `node bin/nyyon.mjs desk add "Gyms"` |
 | Phones on your Wi-Fi (tap to call) | `node bin/nyyon.mjs phones on` |
 | Your AI agent (Claude Code) | `claude mcp add --scope user nyyon -- node "$PWD/bin/nyyon.mjs" mcp` |
 | A health check | `node bin/nyyon.mjs doctor` |

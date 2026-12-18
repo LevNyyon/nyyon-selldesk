@@ -2,7 +2,7 @@
 
 | Task | Do |
 |---|---|
-| Another desk (another product or market) | `node bin/nyyon.mjs desk add "Freight forwarders"`. Its own leads, port 4402 and up, same logins. |
+| Another desk (another product or market) | `node bin/nyyon.mjs desk add "Gyms"`. Its own leads, port 4402 and up, same logins. |
 | A teammate | /welcome, Add a teammate, or `node bin/nyyon.mjs users add dana@company.com --name "Dana Smith"`. The password shows once: they give it to the teammate themselves. |
 | Someone leaves | `node bin/nyyon.mjs users remove <email>` (their calls stay) |
 | Tap to call from a phone on the same Wi-Fi | `node bin/nyyon.mjs phones on` (prints the addresses), `phones off` to stop |

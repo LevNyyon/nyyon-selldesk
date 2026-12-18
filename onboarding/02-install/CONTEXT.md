@@ -6,7 +6,7 @@
 | Their name | "What's your name?" |
 | Their email, their login | "Which email do you log in with?" |
 | Company | "What's your company called?" |
-| The first desk | "Who do you call, or what do you sell to them?" Its answer names the desk, like "Customs brokers". |
+| The first desk | "Who do you call, or what do you sell to them?" Its answer names the desk, like "Dental practices". |
 | Zoom meeting link (optional) | "Do you have a Zoom meeting link for invites?" |
 
 One question at a time.
