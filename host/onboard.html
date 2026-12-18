@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up your sales desk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 70'%3E%3Cpath fill='%230A0A0A' d='M33,0 L64,0 L64,66 L33,50 L33,0 Z M0,4 L31,20 L31,70 L0,70 L0,4 Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root { --paper:#FAFAF9; --ink:#0A0A0A; --line:#E7E5E4; --mute:#78716C; --card:255,255,255; --grid:10,10,10; --accent:#6C5CE7; --ok:#15803d; --bad:#b91c1c; color-scheme:light }
+  @media (prefers-color-scheme: dark) { :root { --paper:#09090B; --ink:#FAFAF9; --line:#27272A; --mute:#A1A1AA; --card:24,24,27; --grid:250,250,250; --ok:#4ade80; --bad:#f87171; color-scheme:dark } }
+  * { box-sizing:border-box; margin:0 }
+  body { font:14px/1.55 Inter,system-ui,sans-serif; color:var(--ink); background:var(--paper); -webkit-font-smoothing:antialiased; padding:0 20px 80px;
+    background-image:linear-gradient(to right, rgba(var(--grid),.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(var(--grid),.04) 1px, transparent 1px); background-size:56px 56px }
+  main { max-width:720px; margin:0 auto; padding-top:56px }
+  .label { font:500 10px "JetBrains Mono",ui-monospace,monospace; text-transform:uppercase; letter-spacing:.18em; color:var(--mute) }
+  .mono { font-family:"JetBrains Mono",ui-monospace,monospace; font-size:12px }
+  h1 { font-size:30px; font-weight:600; letter-spacing:-.02em; margin:10px 0 8px }
+  .lead { color:var(--mute); font-size:15px; max-width:560px }
+  .panel { background:rgba(var(--card),.75); backdrop-filter:blur(6px); border:1px solid var(--line); border-radius:2px; margin-top:24px }
+  .row { display:flex; gap:14px; align-items:center; padding:16px 18px; border-top:1px solid var(--line); cursor:pointer }
+  .row:first-child { border-top:0 } .row:hover { background:rgba(var(--grid),.025) }
+  .dot { width:22px; height:22px; flex:none; border:1.5px solid var(--line); border-radius:50%; display:grid; place-items:center; font-size:12px; color:#fff }
+  .done .dot { background:var(--ok); border-color:var(--ok) } .done .dot::after { content:"✓" }
+  .row .t { font-weight:600 } .row .s { color:var(--mute); font-size:13px } .row .grow { flex:1; min-width:0 }
+  .row .chev { color:var(--mute); transition:transform .15s } .row.open .chev { transform:rotate(90deg) }
+  .body { display:none; padding:4px 18px 20px 54px; border-top:0 } .row.open + .body { display:block }
+  .body p { margin:0 0 10px; color:var(--ink) } .body p.m { color:var(--mute); font-size:13px }
+  .body ol { margin:0 0 10px 18px; padding:0 } .body li { margin:4px 0 }
+  label { display:block; margin:12px 0 4px; font-size:13px; font-weight:500 }
+  input[type=text], input[type=email], input[type=password], input[type=url], input[type=tel], select { width:100%; font:inherit; padding:9px 11px; border:1px solid var(--line); border-radius:2px; background:var(--paper); color:var(--ink) }
+  input:focus, select:focus { outline:2px solid var(--accent); outline-offset:-1px; border-color:transparent }
+  .hint { color:var(--mute); font-size:12px; margin-top:4px }
+  .btn { display:inline-flex; align-items:center; gap:8px; font:600 13px Inter,system-ui,sans-serif; padding:9px 16px; border:1px solid var(--ink); background:var(--ink); color:var(--paper); border-radius:2px; cursor:pointer; text-decoration:none; margin-top:14px }
+  .btn.ghost { background:transparent; color:var(--ink); border-color:var(--line) } .btn:disabled { opacity:.5; cursor:wait }
+  .btns { display:flex; gap:10px; flex-wrap:wrap }
+  .err { color:var(--bad); font-size:13px; margin-top:10px } .good { color:var(--ok); font-size:13px; margin-top:10px }
+  code, .code { font:12px "JetBrains Mono",ui-monospace,monospace; background:rgba(var(--grid),.06); padding:2px 6px; border-radius:2px }
+  .checks { display:grid; grid-template-columns:1fr 1fr; gap:6px 18px; padding:16px 18px }
+  .checks div { font-size:13px } .checks .no { color:var(--bad) } .checks .yes { color:var(--ok) }
+  .fix { grid-column:1/-1; color:var(--mute); font-size:12px }
+  table { border-collapse:collapse; width:100%; margin:6px 0 4px; font-size:13px } td { padding:4px 8px 4px 0; border-bottom:1px solid var(--line) } td:last-child { color:var(--mute) }
+  .note { border-left:2px solid var(--accent); padding:8px 12px; background:rgba(108,92,231,.06); margin:10px 0; font-size:13px }
+  .hide { display:none !important }
+  .wait { padding:40px 18px; text-align:center; color:var(--mute) }
+  a { color:inherit }
+</style>
+</head>
+<body>
+<main>
+  <div class="label">Your sales desk · on this computer</div>
+
+  <!-- before setup -->
+  <section id="setup" class="hide">
+    <h1>Set up your desk and CRM</h1>
+    <p class="lead">A desk to call your leads and a CRM that keeps every call, email and meeting. Everything runs and stays on this computer. About two minutes.</p>
+    <div class="panel"><div class="checks" id="checks"><div class="m">Checking this computer...</div></div></div>
+    <form class="panel" id="form" style="padding:6px 18px 20px">
+      <label for="name">Your name</label><input type="text" id="name" required autocomplete="name">
+      <label for="email">Your email</label><input type="email" id="email" required autocomplete="email"><div class="hint">You log in with it.</div>
+      <label for="password">Choose a password</label><input type="password" id="password" required minlength="8" autocomplete="new-password"><div class="hint">8 characters or more. It stays on this computer.</div>
+      <label for="company">Your company</label><input type="text" id="company" autocomplete="organization">
+      <label for="desk">Name your first desk</label><input type="text" id="desk" placeholder="Customs brokers" required><div class="hint">Who you call, or what you sell to them. You can add more desks later.</div>
+      <label for="zoom">Your Zoom meeting link <span class="m" style="font-weight:400;color:var(--mute)">(optional)</span></label><input type="url" id="zoom" placeholder="https://zoom.us/j/..."><div class="hint">Goes in the meeting invites the desk sends.</div>
+      <button class="btn" id="go">Create my desk</button>
+      <div class="err" id="ferr"></div>
+    </form>
+  </section>
+
+  <div class="panel wait hide" id="starting">Starting your CRM and desk...</div>
+
+  <!-- after setup -->
+  <section id="welcome" class="hide">
+    <h1 id="hi">Welcome</h1>
+    <p class="lead" id="intro"></p>
+    <div class="btns" id="opens"></div>
+    <div class="panel" id="steps"><div class="wait">Loading...</div></div>
+    <p class="hint" style="margin-top:16px">This page is always at <span class="mono" id="here"></span> on this computer.</p>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const deskOf = n => /desk$/i.test(n) ? n : `${n} desk`; // "Customs brokers" reads "Customs brokers desk", "Test desk" stays
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const api = async (path, body) => {
+  const r = await fetch(path, body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json', 'x-nyyon': '1' }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || `It did not work (${r.status}).`); return j;
+};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// after a settings change the whole install restarts: wait for the CRM to answer again
+async function back() { await sleep(1500); for (;;) { try { if ((await fetch('/welcome/api/ping')).ok) return; } catch {} await sleep(1000); } }
+
+// ---------- setup ----------
+function checkList(c) {
+  const items = [
+    [c.node, 'Node.js', 'Install Node.js 22.15 or newer from nodejs.org'],
+    [c.ffmpeg, 'ffmpeg (reads recordings)', 'In Terminal: brew install ffmpeg'],
+    [c.whisper, 'Whisper (writes transcripts)', 'In Terminal: brew install whisper-cpp'],
+    [c.claude.installed, 'Claude Code (reads your calls)', 'In Terminal: curl -fsSL https://claude.ai/install.sh | bash'],
+    [c.claude.loggedIn, 'Claude Code logged in', 'In Terminal: type claude, press Enter, and log in to your Claude plan'],
+    [c.disk, 'Space for the transcription model', 'Free about 2 GB on this disk'],
+  ];
+  $('checks').innerHTML = items.map(([ok, t]) => `<div class="${ok ? 'yes' : 'no'}">${ok ? '✓' : '✗'} ${t}</div>`).join('')
+    + items.filter(([ok]) => !ok).map(([, t, fix]) => `<div class="fix">${t}: ${esc(fix)}</div>`).join('')
+    + (items.every(([ok]) => ok) ? '' : '<div class="fix">You can set up now and fix these after; calls are recorded either way.</div>');
+}
+async function setup() {
+  $('setup').classList.remove('hide');
+  api('/setup/api/checks').then(checkList).catch(() => {});
+  $('form').onsubmit = async e => {
+    e.preventDefault(); $('ferr').textContent = ''; $('go').disabled = true;
+    try {
+      await api('/setup/api/create', Object.fromEntries(['name', 'email', 'password', 'company', 'desk', 'zoom'].map(k => [k, $(k).value])));
+      $('setup').classList.add('hide'); $('starting').classList.remove('hide');
+      await back(); location.href = '/welcome';
+    } catch (err) { $('ferr').textContent = err.message; $('go').disabled = false; }
+  };
+}
+
+// ---------- welcome: the checklist ----------
+let S, openStep = null;
+const steps = () => {
+  const d = S.desks[0], cl = S.claude;
+  return [
+    { id: 'leads', done: d.leads > 0, t: 'Add your leads', s: d.leads ? `${d.leads} leads on ${d.name}` : 'A CSV or JSON file: name, company, phone, email, city...', body: `
+      <p>Pick the file. You see how its columns are read before anything is added. Anyone already on the desk (same phone or email) is skipped.</p>
+      ${S.desks.length > 1 ? `<label>Desk</label><select id="ldesk">${S.desks.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('')}</select>` : ''}
+      <label for="lfile">Lead file</label><input type="file" id="lfile" accept=".csv,.tsv,.txt,.json">
+      <div id="lprev"></div><div class="err" id="lerr"></div>` },
+    { id: 'mail', done: !!S.mail, t: 'Connect your email', s: S.mail ? `Sending as ${S.mail}; replies from leads come into the desk` : 'Send from the desk with your templates; replies and meeting answers come in', body: S.mail ? `<p>Connected: <b>${esc(S.mail)}</b>. To change it, fill this in again.</p>${mailForm()}` : `<p>The desk sends from your own mailbox and shows your leads' replies. With Gmail or Google Workspace you need an <b>app password</b>:</p>
+      <ol><li>Open <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">myaccount.google.com/apppasswords</a> (2-Step Verification must be on).</li><li>Name it "Sales desk" and click Create.</li><li>Paste the 16 letters below.</li></ol>${mailForm()}` },
+    { id: 'zoom', done: S.zoomApp, t: 'Call with Zoom Phone', s: S.zoomApp ? 'Zoom is installed. The Zoom call button on a lead dials it' : 'Every lead has a Zoom call button that dials it in Zoom Phone', body: `
+      <p>Click <b>Zoom call</b> on a lead and Zoom Phone dials the number. You need the Zoom app, signed in to an account with Zoom Phone.</p>
+      ${S.zoomApp ? '<p class="good">✓ Zoom is installed on this computer.</p>' : '<a class="btn" href="https://zoom.us/download" target="_blank" rel="noopener">Download Zoom</a>'}
+      <p class="m" style="margin-top:12px">No Zoom Phone? Tap the number on your phone instead (turn on phones in Terminal: <code>node bin/nyyon.mjs phones on</code>), or call any way you like. The recorder records either way.</p>` },
+    { id: 'rec', done: S.desks.some(x => x.recorded), t: 'Record your calls', s: S.desks.some(x => x.recorded) ? `${S.desks.reduce((a, x) => a + x.recorded, 0)} calls recorded, ${S.desks.reduce((a, x) => a + x.transcribed, 0)} with transcripts` : 'You on one side, them on the other; a transcript that says who spoke', body: `
+      <ol><li>Open <a href="${esc(d.url)}" target="_blank" rel="noopener">your desk</a> in Chrome and click <b>Call recorder</b>. A small window opens.</li>
+      <li>Chrome asks what to share: pick <b>Entire screen</b> and turn on <b>Share system audio</b>, so the other side of the call is recorded too. Allow the microphone.</li>
+      <li>Leave that window open (it can sit behind the desk) and make a call. The recording and the transcript land on the lead.</li></ol>
+      <p class="m">A headset keeps your voice out of the other side's track. A red bar on the desk tells you when the recorder is off.</p>
+      <p class="${S.model.ready ? 'good' : 'm'}">${S.model.ready ? '✓ The transcription model is ready.' : S.model.pct != null ? `The transcription model is downloading (${S.model.pct}%). Calls record meanwhile.` : 'The transcription model is not here yet. In Terminal: <code>node bin/nyyon.mjs doctor --fix</code>'}</p>` },
+    { id: 'ai', done: cl.loggedIn && cl.mcp, t: 'Your AI', s: !cl.installed ? 'Claude Code is not installed' : !cl.loggedIn ? 'Claude Code is not logged in' : cl.mcp ? 'Claude reads your calls and answers about your desks' : 'Claude reads your calls; connect it to ask about your desks', body: `
+      <p>The CRM uses your own Claude plan to read every call: did a person answer, was it the decision maker, do they want more.</p>
+      ${!cl.installed ? '<p>Install Claude Code. In Terminal: <code>curl -fsSL https://claude.ai/install.sh | bash</code></p>' : ''}
+      ${cl.installed && !cl.loggedIn ? '<p>Log in: in Terminal, type <code>claude</code>, press Enter and follow the steps. Then reload this page.</p>' : ''}
+      ${cl.loggedIn ? cl.mcp ? '<p class="good">✓ Connected. Ask Claude "what needs me today?" or "what did the last calls say?"</p>' : '<p>Connect it so you can ask Claude about your desks: "what needs me today?", "what did the Harbor lead say about price?"</p><button class="btn" data-do="agent">Connect to Claude Code</button><div class="err" id="aerr"></div>' : ''}` },
+    { id: 'bg', done: S.service || !S.mac, t: 'Keep it running', s: S.service ? 'Runs in the background and after a restart' : S.mac ? 'Runs only while Terminal is open' : 'Run node bin/nyyon.mjs start under systemd or pm2', body: S.service ? '<p class="good">✓ It starts by itself when you log in to this computer. Stop it in Terminal: <code>node bin/nyyon.mjs service remove</code></p>'
+      : '<p>Right now it runs only while its Terminal window is open. Run it in the background instead, also after a restart.</p><button class="btn" data-do="service">Run in the background</button><div class="err" id="berr"></div>' },
+    { id: 'texts', opt: true, done: !!S.texts, t: 'Texts', s: S.texts ? `Texting from ${S.texts}` : 'Optional: text leads from your own Android phone\'s number', body: `
+      <p>Texts go out from an Android phone running the <a href="https://httpsms.com" target="_blank" rel="noopener">httpSMS</a> app, with its number. Install it on the phone, sign in, then copy your API key from httpsms.com, Settings.</p>
+      <label for="tkey">httpSMS API key</label><input type="password" id="tkey" autocomplete="off">
+      <label for="tfrom">The phone's number, with country code</label><input type="tel" id="tfrom" placeholder="+13055551234" value="${esc(S.texts || '')}">
+      <button class="btn" data-do="texts">Connect texts</button><div class="err" id="terr"></div>` },
+    { id: 'team', opt: true, done: false, t: 'Add a teammate', s: 'Optional: someone else who calls on your desks', body: `
+      <p>They log in to every desk and the CRM with their own password. Calls show who made them.</p>
+      <label for="uname">Their name</label><input type="text" id="uname">
+      <label for="uemail">Their email</label><input type="email" id="uemail">
+      <button class="btn" data-do="user">Add them</button><div id="uout"></div><div class="err" id="uerr"></div>` },
+  ];
+};
+function mailForm() {
+  return `<label for="maddr">Email address</label><input type="email" id="maddr" value="${esc(S.mail || S.owner.email)}">
+    <label for="mpass">App password</label><input type="password" id="mpass" autocomplete="off">
+    <p class="m" style="margin-top:10px"><a href="#" id="mother">Not Gmail?</a></p>
+    <div id="mservers" class="hide"><label for="msmtp">SMTP server</label><input type="text" id="msmtp" placeholder="smtp.yourmail.com">
+      <label for="mport">SMTP port</label><input type="text" id="mport" value="465"><label for="mimap">IMAP server</label><input type="text" id="mimap" placeholder="imap.yourmail.com">
+      <label for="muser">Login name</label><input type="text" id="muser" placeholder="usually the email address"></div>
+    <button class="btn" data-do="mail">Send a test email and connect</button><div class="err" id="merr"></div>`;
+}
+
+function render() {
+  const first = S.owner.name.split(' ')[0], list = steps();
+  $('hi').textContent = `Welcome, ${first}`;
+  $('intro').innerHTML = `Your CRM and your <b>${esc(deskOf(S.desks[0].name))}</b> are running on this computer. Log in with <b>${esc(S.owner.email)}</b> and your password. A few steps make it yours:`;
+  $('opens').innerHTML = S.desks.map(d => `<a class="btn" href="${esc(d.url)}" target="_blank" rel="noopener">Open the ${esc(deskOf(d.name))}</a>`).join('') + `<a class="btn ghost" href="${esc(S.crm)}" target="_blank" rel="noopener">Open the CRM</a>`;
+  if (openStep === null) openStep = (list.find(s => !s.done && !s.opt) || {}).id;
+  $('steps').innerHTML = list.map(s => `<div class="row ${s.done ? 'done' : ''} ${s.id === openStep ? 'open' : ''}" data-step="${s.id}"><span class="dot"></span><div class="grow"><div class="t">${s.t}</div><div class="s">${esc(s.s)}</div></div><span class="chev">›</span></div><div class="body">${s.body}</div>`).join('');
+  $('here').textContent = `${location.origin}/welcome`;
+  wire();
+}
+
+async function load() { S = await api('/welcome/api/status'); render(); }
+// a step's change; then the list reloads and opens the next step not done yet
+async function act(btn, what, body, err) {
+  btn.disabled = true; $(err).textContent = '';
+  try { const r = await api(`/welcome/api/${what}`, body); if (r.restart) { btn.textContent = 'Restarting with your new settings...'; await back(); } openStep = null; await load(); }
+  catch (e) { $(err).textContent = e.message; btn.disabled = false; }
+}
+function wire() {
+  document.querySelectorAll('.row').forEach(r => r.onclick = () => { openStep = r.classList.contains('open') ? '' : r.dataset.step; document.querySelectorAll('.row').forEach(x => x.classList.toggle('open', x.dataset.step === openStep)); });
+  const other = $('mother'); if (other) other.onclick = e => { e.preventDefault(); $('mservers').classList.toggle('hide'); };
+  const file = $('lfile');
+  if (file) file.onchange = async () => {
+    const f = file.files[0]; if (!f) return; $('lerr').textContent = ''; $('lprev').innerHTML = '<p class="m">Reading...</p>';
+    const text = await f.text(), desk = $('ldesk')?.value || S.desks[0].id;
+    try {
+      const r = await api('/welcome/api/leads', { desk, text, name: f.name, dry: true });
+      $('lprev').innerHTML = `<p style="margin-top:12px"><b>${r.count} leads</b> in ${esc(f.name)}. The columns are read as:</p><table>${r.mapping.map(([h, to]) => `<tr><td>${esc(h)}</td><td>${esc(to)}</td></tr>`).join('')}</table>
+        <p class="m">"more" columns show under More on the lead. First lead: ${esc([r.first?.name, r.first?.company, r.first?.phone].filter(Boolean).join(', '))}</p><button class="btn" id="ladd">Add ${r.count} leads</button>`;
+      $('ladd').onclick = e => act(e.target, 'leads', { desk, text, name: f.name }, 'lerr');
+    } catch (e) { $('lprev').innerHTML = ''; $('lerr').textContent = e.message; }
+  };
+  document.querySelectorAll('[data-do]').forEach(b => b.onclick = () => {
+    const v = id => $(id)?.value || '';
+    if (b.dataset.do === 'mail') act(b, 'mail', { address: v('maddr'), pass: v('mpass'), smtpHost: $('mservers').classList.contains('hide') ? '' : v('msmtp'), smtpPort: v('mport'), imapHost: v('mimap'), user: v('muser') }, 'merr');
+    if (b.dataset.do === 'texts') act(b, 'texts', { key: v('tkey'), from: v('tfrom') }, 'terr');
+    if (b.dataset.do === 'agent') act(b, 'agent', {}, 'aerr');
+    if (b.dataset.do === 'service') act(b, 'service', {}, 'berr');
+    if (b.dataset.do === 'user') {
+      b.disabled = true; $('uerr').textContent = '';
+      api('/welcome/api/user', { email: v('uemail'), name: v('uname') }).then(r => { $('uout').innerHTML = `<div class="note">${esc(r.email)} can log in now with the password <span class="code">${esc(r.password)}</span>. Give it to them yourself: it is shown only this once.</div>`; b.disabled = false; })
+        .catch(e => { $('uerr').textContent = e.message; b.disabled = false; });
+    }
+  });
+}
+
+if (location.pathname.startsWith('/setup')) setup();
+else { $('welcome').classList.remove('hide'); load().catch(async () => { $('welcome').classList.add('hide'); $('starting').classList.remove('hide'); await back(); location.reload(); }); }
+</script>
+</body>
+</html>

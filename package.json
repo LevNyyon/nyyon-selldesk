@@ -1,0 +1,11 @@
+{
+  "name": "nyyon-local",
+  "version": "0.1.0",
+  "license": "MIT",
+  "description": "Your own sales desk and CRM on your own computer: lead list, Zoom Phone calls, call recording and transcripts, email, meetings, texts, a pipeline. The AI runs on your own Claude plan.",
+  "type": "module",
+  "bin": { "nyyon": "bin/nyyon.mjs" },
+  "scripts": { "start": "node bin/nyyon.mjs start", "setup": "node bin/nyyon.mjs setup" },
+  "dependencies": { "postal-mime": "^2.4.4" },
+  "engines": { "node": ">=22.15" }
+}

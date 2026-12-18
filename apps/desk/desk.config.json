@@ -1,0 +1,66 @@
+{
+  "brand": "Your company",
+  "title": "Sales desk",
+  "outcomes": {
+    "booked": "Call booked",
+    "callback": "Call back",
+    "interested": "Interested",
+    "emailed": "Sent email",
+    "later": "Not now",
+    "voicemail": "Left voicemail",
+    "no_answer": "No answer",
+    "not_interested": "Not interested",
+    "wrong_contact": "Wrong contact"
+  },
+  "next_days": {
+    "callback": 1,
+    "interested": 2,
+    "emailed": 3,
+    "later": 30,
+    "voicemail": 3,
+    "no_answer": 2
+  },
+  "consent": "Recording on the laptop. Tell them the call is recorded.",
+  "record_calls": true,
+  "transcript_language": "en",
+  "country_code": "1",
+  "sms": {
+    "enabled": false
+  },
+  "email": {
+    "enabled": false,
+    "from": "",
+    "from_name": "{rep_name}",
+    "reply_to": "",
+    "forward_to": "",
+    "phone": "",
+    "subject": "Following up, {company}",
+    "body": "{hi}\n\nThanks for taking my call today. As promised, here is a short note so you have my details.\n\nJust reply to this email with any questions.\n\nThanks,",
+    "signature": "{rep_name}\n{rep_phone}\n{rep_email}"
+  },
+  "support_email": "",
+  "build": {
+    "deciders": []
+  },
+  "meeting": {
+    "from": "",
+    "from_name": "",
+    "organizer": "",
+    "invite": [],
+    "minutes": 30,
+    "title": "Discovery call with {company}",
+    "zoom": "",
+    "zoom_text": "",
+    "about": "",
+    "rsvp": "",
+    "reminder": {
+      "subject": "Our call today at {time}",
+      "body": "{hi}\n\nOur call is in about an hour, at {time}. Can you confirm you'll be there? A quick yes is enough.\n\nJoin here: {zoom}\n\nIf something came up, just reply with a time that works better.\n\nTalk soon,"
+    },
+    "follow_up": {
+      "hours": 48,
+      "subject": "Does {when} still work?",
+      "body": "{hi}\n\nI haven't heard back on the invite for our call on {when}. Does that time still work for you, or would you like to reschedule?\n\nReply with a yes, or with a day and time that suits you better, and I'll update the invite.\n\nIf it works, this is the link to join: {zoom}\n\nTalk soon,"
+    }
+  }
+}
