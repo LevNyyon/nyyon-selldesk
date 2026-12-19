@@ -2,7 +2,7 @@
   <a href="https://levnyyon.github.io/nyyon-selldesk/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/brand/selldesk-wordmark-white.png">
-      <img src="docs/brand/selldesk-wordmark.png" alt="Selldesk by Nyyon" width="320">
+      <img src="docs/brand/selldesk-wordmark.png" alt="Nyyon Selldesk" width="320">
     </picture>
   </a>
 </p>
