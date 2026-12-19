@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nyyon Local · Your sales desk and CRM, on your own computer</title>
+<title>Nyyon Selldesk · Your sales desk and CRM, on your own computer</title>
 <meta name="description" content="A free, open source sales desk and CRM that runs on your own Mac: a lead list with Zoom Phone calls, call recording, transcripts made on your computer, email, meetings and a CRM. The AI is your own Claude plan.">
-<meta property="og:title" content="Nyyon Local · Your sales desk and CRM, on your own computer">
+<meta property="og:title" content="Nyyon Selldesk · Your sales desk and CRM, on your own computer">
 <meta property="og:description" content="Lead list, Zoom Phone calls, call recording, local transcripts, email and a CRM. Runs on localhost. The AI is your own Claude plan. MIT licensed.">
-<meta property="og:image" content="https://levnyyon.github.io/nyyon-local/img/desk.png">
-<meta property="og:url" content="https://levnyyon.github.io/nyyon-local/">
+<meta property="og:image" content="https://levnyyon.github.io/nyyon-selldesk/img/desk.png">
+<meta property="og:url" content="https://levnyyon.github.io/nyyon-selldesk/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2070%22%3E%3Cpath%20fill%3D%22%230A0A0A%22%20d%3D%22M33%2C0%20L64%2C0%20L64%2C66%20L33%2C50%20L33%2C0%20Z%20M0%2C4%20L31%2C20%20L31%2C70%20L0%2C70%20L0%2C4%20Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,23 +24,34 @@
   .mono, .label { font-family:"JetBrains Mono",ui-monospace,Menlo,monospace }
   .label { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.14em; color:var(--mute) }
 
-  header { border-bottom:1px solid var(--line); background:rgba(250,250,249,.9); backdrop-filter:blur(6px); position:sticky; top:0; z-index:5 }
-  header .wrap { display:flex; align-items:center; justify-content:space-between; height:64px }
+  /* the header floats: a rounded bar inset from the edges, as on sellbird.ai, in the Nyyon look (border, no shadow) */
+  header { position:sticky; top:0; z-index:5; padding:12px 16px 0 }
+  header .bar { max-width:1080px; margin:0 auto; height:60px; display:flex; align-items:center; gap:28px; padding:0 8px 0 20px;
+    background:rgba(255,255,255,.9); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); border:1px solid var(--line); border-radius:14px }
   .brand { display:flex; align-items:center; gap:10px; text-decoration:none }
-  .brand b { font-weight:600; font-size:14px; letter-spacing:.06em }
-  .brand .label { font-size:10px; margin-left:6px }
-  nav { display:flex; gap:24px } nav a { text-decoration:none } nav a:hover { color:var(--ink) }
+  .brand b { font-weight:600; font-size:19px; letter-spacing:-.02em }
+  .brand .label { white-space:nowrap; font-size:10px; letter-spacing:.1em; padding-top:3px }
+  nav { display:flex; gap:26px; flex:1 } nav a { text-decoration:none; font-size:14.5px; font-weight:500; color:#44403C } nav a:hover { color:var(--ink) }
+  .side { display:flex; align-items:center; gap:16px }
+  .gh { display:flex; align-items:center; gap:7px; text-decoration:none; font-size:14.5px; font-weight:500; color:#44403C } .gh:hover { color:var(--ink) }
+  .btn.sm { height:42px; padding:0 16px; font-size:14.5px; gap:8px }
 
-  .hero { padding:88px 0 40px }
-  .hero h1 { font-size:clamp(36px, 6vw, 60px); line-height:1.06; font-weight:600; letter-spacing:-.035em; margin:18px 0 20px; max-width:880px }
-  .hero p.sub { font-size:19px; color:var(--mute); max-width:720px }
+  .hero { padding:72px 0 40px; text-align:center }
+  .pill { white-space:nowrap; display:inline-flex; align-items:center; gap:10px; padding:4px 12px 4px 4px; border:1px solid var(--line); border-radius:999px; background:var(--card); font-size:13.5px; color:#44403C; text-decoration:none }
+  .pill .tag { display:inline-flex; align-items:center; gap:6px; background:var(--ink); color:var(--paper); border-radius:999px; padding:4px 11px; font-weight:500 }
+  .pill:hover { border-color:#D6D3D1 }
+  .hero h1 { font-size:clamp(36px, 6.4vw, 66px); line-height:1.04; font-weight:600; letter-spacing:-.04em; margin:22px auto 20px; max-width:900px; text-wrap:balance }
+  .hero p.sub { font-size:19px; color:var(--mute); max-width:640px; margin:0 auto; text-wrap:balance }
+  .hero .install, .hero .btns { justify-content:center }
+  .hero .shot { text-align:left }
   .install { margin-top:32px; display:flex; flex-wrap:wrap; gap:12px; align-items:stretch }
   .code { display:flex; align-items:center; gap:14px; background:var(--ink); color:#FAFAF9; border-radius:10px; padding:14px 18px; font:14px/1.5 "JetBrains Mono",ui-monospace,monospace; overflow-x:auto; max-width:100% }
   .code span { color:#A8A29E; user-select:none }
+  .code code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; text-align:left; scrollbar-width:none }
   .code button { margin-left:6px; background:none; border:1px solid #44403C; color:#D6D3D1; border-radius:6px; padding:4px 10px; font:inherit; font-size:12px; cursor:pointer }
   .code button:hover { border-color:#FAFAF9; color:#FAFAF9 }
   .btns { display:flex; gap:12px; margin-top:16px; flex-wrap:wrap }
-  .btn { display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:10px; font-weight:600; font-size:15px; text-decoration:none; border:1px solid var(--ink) }
+  .btn { white-space:nowrap; display:inline-flex; align-items:center; height:46px; padding:0 22px; border-radius:10px; font-weight:600; font-size:15px; text-decoration:none; border:1px solid var(--ink) }
   .btn.solid { background:var(--ink); color:var(--paper) } .btn.solid:hover { background:#292524 }
   .btn.line { background:var(--card) } .btn.line:hover { background:var(--paper) }
 
@@ -95,30 +106,32 @@
     .grid { grid-template-columns:1fr 1fr } .steps { grid-template-columns:1fr 1fr } .step::after { display:none }
     .two, .split { grid-template-columns:1fr } .split { gap:28px }
   }
+  @media (max-width:820px) { nav, .gh span { display:none } header .bar { justify-content:space-between } }
+  @media (max-width:440px) { .brand .label, .pill .wide { display:none } header .bar { padding-left:16px } }
   @media (max-width:600px) {
-    .wrap { padding:0 18px } nav .hide { display:none } .hero { padding-top:56px }
+    .wrap { padding:0 18px } .hero { padding-top:48px }
     .grid, .steps { grid-template-columns:1fr } th { width:38% } .cta { padding:40px 20px }
   }
 </style>
 </head>
 <body>
 
-<header><div class="wrap">
-  <a class="brand" href="https://nyyon.com"><svg viewBox="0 0 64 70" width="18" height="20" aria-hidden="true"><path fill="currentColor" d="M33,0 L64,0 L64,66 L33,50 L33,0 Z M0,4 L31,20 L31,70 L0,70 L0,4 Z"/></svg><b>NYYON</b><span class="label">Local</span></a>
-  <nav class="label"><a class="hide" href="#features">What you get</a><a class="hide" href="#calls">Calls</a><a href="#install">Install</a><a href="https://github.com/LevNyyon/nyyon-local">GitHub</a></nav>
+<header><div class="bar">
+  <a class="brand" href="#"><svg viewBox="0 0 64 70" width="18" height="20" aria-hidden="true"><path fill="currentColor" d="M33,0 L64,0 L64,66 L33,50 L33,0 Z M0,4 L31,20 L31,70 L0,70 L0,4 Z"/></svg><b>Selldesk</b><span class="label">by Nyyon</span></a>
+  <nav><a href="#features">What you get</a><a href="#calls">Calls</a><a href="#crm">CRM</a><a href="#install">Install</a></nav>
+  <div class="side"><a class="gh" href="https://github.com/LevNyyon/nyyon-selldesk"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a><a class="btn solid sm" href="#install">Install free <span aria-hidden="true">→</span></a></div>
 </div></header>
 
 <main>
 <div class="wrap hero">
-  <p class="label">Open source · MIT · Free</p>
+  <a class="pill" href="https://github.com/LevNyyon/nyyon-selldesk"><span class="tag"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>Open source</span>MIT · free<span class="wide"> · runs on your Mac</span><span aria-hidden="true">↗</span></a>
   <h1>Your sales desk and CRM, on your own computer.</h1>
   <p class="sub">A lead list with Zoom Phone calls, a call recorder, transcripts, email from your own mailbox, meetings and a CRM over all of it. It runs on localhost. The AI is the Claude plan you already have, and transcripts are made on your Mac.</p>
   <div class="install">
-    <div class="code"><span>$</span><code id="cmd">git clone https://github.com/LevNyyon/nyyon-local &amp;&amp; cd nyyon-local &amp;&amp; ./install.sh</code><button type="button" data-copy="cmd">Copy</button></div>
+    <div class="code"><span>$</span><code id="cmd">git clone https://github.com/LevNyyon/nyyon-selldesk &amp;&amp; cd nyyon-selldesk &amp;&amp; ./install.sh</code><button type="button" data-copy="cmd">Copy</button></div>
   </div>
   <div class="btns">
-    <a class="btn solid" href="https://github.com/LevNyyon/nyyon-local">Get it on GitHub</a>
-    <a class="btn line" href="#calls">How a call flows</a>
+    <a class="btn solid" href="https://github.com/LevNyyon/nyyon-selldesk">Get it on GitHub <span aria-hidden="true">&nbsp;→</span></a>
   </div>
 
   <figure class="shot">
@@ -208,15 +221,15 @@
     <p class="label">Install</p>
     <h2>Run one line in Terminal.</h2>
     <p>It installs what is missing, asks you to log in to Claude and opens the setup page in your browser.</p>
-    <div class="install"><div class="code"><span>$</span><code id="cmd2">git clone https://github.com/LevNyyon/nyyon-local &amp;&amp; cd nyyon-local &amp;&amp; ./install.sh</code><button type="button" data-copy="cmd2">Copy</button></div></div>
-    <div class="btns"><a class="btn solid" href="https://github.com/LevNyyon/nyyon-local">Get it on GitHub</a><a class="btn line" href="https://github.com/LevNyyon/nyyon-local#readme">Read the README</a></div>
+    <div class="install"><div class="code"><span>$</span><code id="cmd2">git clone https://github.com/LevNyyon/nyyon-selldesk &amp;&amp; cd nyyon-selldesk &amp;&amp; ./install.sh</code><button type="button" data-copy="cmd2">Copy</button></div></div>
+    <div class="btns"><a class="btn solid" href="https://github.com/LevNyyon/nyyon-selldesk">Get it on GitHub</a><a class="btn line" href="https://github.com/LevNyyon/nyyon-selldesk#readme">Read the README</a></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <span class="label">Nyyon Local · MIT license · Made by <a href="https://nyyon.com">Nyyon</a></span>
-  <span class="label"><a href="https://github.com/LevNyyon/nyyon-local">github.com/LevNyyon/nyyon-local</a></span>
+  <span class="label">Nyyon Selldesk · MIT license · Made by <a href="https://nyyon.com">Nyyon</a></span>
+  <span class="label"><a href="https://github.com/LevNyyon/nyyon-selldesk">github.com/LevNyyon/nyyon-selldesk</a></span>
 </div></footer>
 
 <script>

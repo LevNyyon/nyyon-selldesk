@@ -119,9 +119,9 @@ export function addDesk(c, name) {
 }
 
 // the background service (macOS): starts at login, restarts if it stops. NYYON_SERVICE tells the install it runs as one.
-export const PLIST = path.join(os.homedir(), 'Library/LaunchAgents/com.nyyon.local.plist');
+export const PLIST = path.join(os.homedir(), 'Library/LaunchAgents/com.nyyon.selldesk.plist');
 const launchctl = (...a) => { try { execFileSync('launchctl', a, { stdio: 'ignore' }); return true; } catch { return false; } };
-const JOB = () => `gui/${process.getuid()}/com.nyyon.local`;
+const JOB = () => `gui/${process.getuid()}/com.nyyon.selldesk`;
 export const serviceOn = () => process.platform === 'darwin' && launchctl('print', JOB());
 export function serviceInstall() {
   if (process.platform !== 'darwin') throw new Error('The background service is for macOS. On Linux, run `node bin/nyyon.mjs start` under systemd or pm2.');
@@ -130,7 +130,7 @@ export function serviceInstall() {
   fs.writeFileSync(PLIST, `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
-<key>Label</key><string>com.nyyon.local</string>
+<key>Label</key><string>com.nyyon.selldesk</string>
 <key>ProgramArguments</key><array><string>${x(NODE)}</string><string>${x(path.join(ROOT, 'bin/nyyon.mjs'))}</string><string>start</string></array>
 <key>WorkingDirectory</key><string>${x(ROOT)}</string>
 <key>EnvironmentVariables</key><dict><key>PATH</key><string>${x(process.env.PATH)}</string><key>NYYON_SERVICE</key><string>1</string></dict>

@@ -1,9 +1,28 @@
-# Nyyon desk, on your own computer
+<p align="center">
+  <a href="https://levnyyon.github.io/nyyon-selldesk/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="docs/brand/selldesk-wordmark-white.png">
+      <img src="docs/brand/selldesk-wordmark.png" alt="Selldesk by Nyyon" width="320">
+    </picture>
+  </a>
+</p>
 
-**[levnyyon.github.io/nyyon-local](https://levnyyon.github.io/nyyon-local/)** · MIT license · free
+<p align="center"><strong>Your sales desk and CRM, on your own computer, on the Claude plan you already have.</strong></p>
 
-A sales desk and a CRM that run on your own computer. Nothing to host and no monthly bill. The AI parts run on the AI plan you
-already have (Claude), and transcription runs on your own computer.
+<p align="center">
+A lead list with Zoom Phone calls, a call recorder, transcripts made on your Mac, email from your own mailbox, meetings and a CRM that reads every call.
+Nothing to host and no monthly bill. Calls never leave your machine.
+</p>
+
+<p align="center">
+  <a href="https://levnyyon.github.io/nyyon-selldesk/"><img alt="Website" src="https://img.shields.io/badge/site-selldesk-0A0A0A"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0A0A0A"></a>
+  <img alt="macOS" src="https://img.shields.io/badge/runs%20on-macOS-78716C?logo=apple&logoColor=white">
+  <img alt="Node 22.15+" src="https://img.shields.io/badge/node-22.15%2B-78716C?logo=nodedotjs&logoColor=white">
+  <img alt="AI: your Claude plan" src="https://img.shields.io/badge/AI-your%20Claude%20plan-78716C">
+</p>
+
+## What you get
 
 - **Desk**: your lead list with outcome tabs (Due, Call booked, Call back, Interested, ...), next touch dates, notes, an Urgent
   list, and filters by state, city and category. A phone and a laptop show the same desk.
@@ -29,8 +48,8 @@ already have (Claude), and transcription runs on your own computer.
 In Terminal:
 
 ```bash
-git clone https://github.com/LevNyyon/nyyon-local
-cd nyyon-local
+git clone https://github.com/LevNyyon/nyyon-selldesk
+cd nyyon-selldesk
 ./install.sh
 ```
 
