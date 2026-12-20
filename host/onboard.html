@@ -92,13 +92,16 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 async function back() { await sleep(1500); for (;;) { try { if ((await fetch('/welcome/api/ping')).ok) return; } catch {} await sleep(1000); } }
 
 // ---------- setup ----------
+// the window people type commands in: Terminal on a Mac, PowerShell on Windows
+let TERM = 'Terminal';
 function checkList(c) {
+  TERM = c.win ? 'PowerShell' : 'Terminal';
   const items = [
     [c.node, 'Node.js', 'Install Node.js 22.15 or newer from nodejs.org'],
-    [c.ffmpeg, 'ffmpeg (reads recordings)', 'In Terminal: brew install ffmpeg'],
-    [c.whisper, 'Whisper (writes transcripts)', 'In Terminal: brew install whisper-cpp'],
-    [c.claude.installed, 'Claude Code (reads your calls)', 'In Terminal: curl -fsSL https://claude.ai/install.sh | bash'],
-    [c.claude.loggedIn, 'Claude Code logged in', 'In Terminal: type claude, press Enter, and log in to your Claude plan'],
+    [c.ffmpeg, 'ffmpeg (reads recordings)', c.win ? 'In PowerShell: winget install Gyan.FFmpeg' : 'In Terminal: brew install ffmpeg'],
+    [c.whisper, 'Whisper (writes transcripts)', c.win ? 'Run the installer again: irm https://nyyon.com/selldesk/install.ps1 | iex' : 'In Terminal: brew install whisper-cpp'],
+    [c.claude.installed, 'Claude Code (reads your calls)', c.win ? 'In PowerShell: irm https://claude.ai/install.ps1 | iex' : 'In Terminal: curl -fsSL https://claude.ai/install.sh | bash'],
+    [c.claude.loggedIn, 'Claude Code logged in', `In ${TERM}: type claude, press Enter, and log in to your Claude plan`],
     [c.disk, 'Space for the transcription model', 'Free about 2 GB on this disk'],
   ];
   $('checks').innerHTML = items.map(([ok, t]) => `<div class="${ok ? 'yes' : 'no'}">${ok ? '✓' : '✗'} ${t}</div>`).join('')
@@ -121,7 +124,7 @@ async function setup() {
 // ---------- welcome: the checklist ----------
 let S, openStep = null;
 const steps = () => {
-  const d = S.desks[0], cl = S.claude;
+  const d = S.desks[0], cl = S.claude; TERM = S.win ? 'PowerShell' : 'Terminal';
   return [
     { id: 'leads', done: d.leads > 0, t: 'Add your leads', s: d.leads ? `${d.leads} leads on ${d.name}` : 'A CSV or JSON file: name, company, phone, email, city...', body: `
       <p>Pick the file. You see how its columns are read before anything is added. Anyone already on the desk (same phone or email) is skipped.</p>
@@ -133,20 +136,20 @@ const steps = () => {
     { id: 'zoom', done: S.zoomApp, t: 'Call with Zoom Phone', s: S.zoomApp ? 'Zoom is installed. The Zoom call button on a lead dials it' : 'Every lead has a Zoom call button that dials it in Zoom Phone', body: `
       <p>Click <b>Zoom call</b> on a lead and Zoom Phone dials the number. You need the Zoom app, signed in to an account with Zoom Phone.</p>
       ${S.zoomApp ? '<p class="good">✓ Zoom is installed on this computer.</p>' : '<a class="btn" href="https://zoom.us/download" target="_blank" rel="noopener">Download Zoom</a>'}
-      <p class="m" style="margin-top:12px">No Zoom Phone? Tap the number on your phone instead (turn on phones in Terminal: <code>node bin/nyyon.mjs phones on</code>), or call any way you like. The recorder records either way.</p>` },
+      <p class="m" style="margin-top:12px">No Zoom Phone? Tap the number on your phone instead (turn on phones in ${TERM}: <code>node bin/nyyon.mjs phones on</code>), or call any way you like. The recorder records either way.</p>` },
     { id: 'rec', done: S.desks.some(x => x.recorded), t: 'Record your calls', s: S.desks.some(x => x.recorded) ? `${S.desks.reduce((a, x) => a + x.recorded, 0)} calls recorded, ${S.desks.reduce((a, x) => a + x.transcribed, 0)} with transcripts` : 'You on one side, them on the other; a transcript that says who spoke', body: `
       <ol><li>Open <a href="${esc(d.url)}" target="_blank" rel="noopener">your desk</a> in Chrome and click <b>Call recorder</b>. A small window opens.</li>
       <li>Chrome asks what to share: pick <b>Entire screen</b> and turn on <b>Share system audio</b>, so the other side of the call is recorded too. Allow the microphone.</li>
       <li>Leave that window open (it can sit behind the desk) and make a call. The recording and the transcript land on the lead.</li></ol>
       <p class="m">A headset keeps your voice out of the other side's track. A red bar on the desk tells you when the recorder is off.</p>
-      <p class="${S.model.ready ? 'good' : 'm'}">${S.model.ready ? '✓ The transcription model is ready.' : S.model.pct != null ? `The transcription model is downloading (${S.model.pct}%). Calls record meanwhile.` : 'The transcription model is not here yet. In Terminal: <code>node bin/nyyon.mjs doctor --fix</code>'}</p>` },
+      <p class="${S.model.ready ? 'good' : 'm'}">${S.model.ready ? '✓ The transcription model is ready.' : S.model.pct != null ? `The transcription model is downloading (${S.model.pct}%). Calls record meanwhile.` : `The transcription model is not here yet. In ${TERM}: <code>node bin/nyyon.mjs doctor --fix</code>`}</p>` },
     { id: 'ai', done: cl.loggedIn && cl.mcp, t: 'Your AI', s: !cl.installed ? 'Claude Code is not installed' : !cl.loggedIn ? 'Claude Code is not logged in' : cl.mcp ? 'Claude reads your calls and answers about your desks' : 'Claude reads your calls; connect it to ask about your desks', body: `
       <p>The CRM uses your own Claude plan to read every call: did a person answer, was it the decision maker, do they want more.</p>
-      ${!cl.installed ? '<p>Install Claude Code. In Terminal: <code>curl -fsSL https://claude.ai/install.sh | bash</code></p>' : ''}
-      ${cl.installed && !cl.loggedIn ? '<p>Log in: in Terminal, type <code>claude</code>, press Enter and follow the steps. Then reload this page.</p>' : ''}
+      ${!cl.installed ? `<p>Install Claude Code. In ${TERM}: <code>${S.win ? 'irm https://claude.ai/install.ps1 | iex' : 'curl -fsSL https://claude.ai/install.sh | bash'}</code></p>` : ''}
+      ${cl.installed && !cl.loggedIn ? `<p>Log in: in ${TERM}, type <code>claude</code>, press Enter and follow the steps. Then reload this page.</p>` : ''}
       ${cl.loggedIn ? cl.mcp ? '<p class="good">✓ Connected. Ask Claude "what needs me today?" or "what did the last calls say?"</p>' : '<p>Connect it so you can ask Claude about your desks: "what needs me today?", "what did the Bright Smile lead say about price?"</p><button class="btn" data-do="agent">Connect to Claude Code</button><div class="err" id="aerr"></div>' : ''}` },
-    { id: 'bg', done: S.service || !S.mac, t: 'Keep it running', s: S.service ? 'Runs in the background and after a restart' : S.mac ? 'Runs only while Terminal is open' : 'Run node bin/nyyon.mjs start under systemd or pm2', body: S.service ? '<p class="good">✓ It starts by itself when you log in to this computer. Stop it in Terminal: <code>node bin/nyyon.mjs service remove</code></p>'
-      : '<p>Right now it runs only while its Terminal window is open. Run it in the background instead, also after a restart.</p><button class="btn" data-do="service">Run in the background</button><div class="err" id="berr"></div>' },
+    { id: 'bg', done: S.service || !(S.mac || S.win), t: 'Keep it running', s: S.service ? 'Runs in the background and after a restart' : S.mac || S.win ? `Runs only while ${TERM} is open` : 'Run node bin/nyyon.mjs start under systemd or pm2', body: S.service ? `<p class="good">✓ It starts by itself when you log in to this computer. Stop it in ${TERM}: <code>node bin/nyyon.mjs service remove</code></p>`
+      : `<p>Right now it runs only while its ${TERM} window is open. Run it in the background instead, also after a restart.</p><button class="btn" data-do="service">Run in the background</button><div class="err" id="berr"></div>` },
     { id: 'texts', opt: true, done: !!S.texts, t: 'Texts', s: S.texts ? `Texting from ${S.texts}` : 'Optional: text leads from your own Android phone\'s number', body: `
       <p>Texts go out from an Android phone running the <a href="https://httpsms.com" target="_blank" rel="noopener">httpSMS</a> app, with its number. Install it on the phone, sign in, then copy your API key from httpsms.com, Settings.</p>
       <label for="tkey">httpSMS API key</label><input type="password" id="tkey" autocomplete="off">

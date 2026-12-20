@@ -10,14 +10,14 @@
 <p align="center"><strong>Your sales desk and CRM, on your own computer, on the Claude plan you already have.</strong></p>
 
 <p align="center">
-A lead list with Zoom Phone calls, a call recorder, transcripts made on your Mac, email from your own mailbox, meetings and a CRM that reads every call.
+A lead list with Zoom Phone calls, a call recorder, transcripts made on your own computer, email from your own mailbox, meetings and a CRM that reads every call.
 Nothing to host and no monthly bill. Calls never leave your machine.
 </p>
 
 <p align="center">
   <a href="https://nyyon.com/selldesk/"><img alt="Website" src="https://img.shields.io/badge/site-selldesk-0A0A0A"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0A0A0A"></a>
-  <img alt="macOS" src="https://img.shields.io/badge/runs%20on-macOS-78716C?logo=apple&logoColor=white">
+  <img alt="macOS and Windows" src="https://img.shields.io/badge/runs%20on-macOS%20%C2%B7%20Windows-78716C">
   <img alt="Node 22.15+" src="https://img.shields.io/badge/node-22.15%2B-78716C?logo=nodedotjs&logoColor=white">
   <img alt="AI: your Claude plan" src="https://img.shields.io/badge/AI-your%20Claude%20plan-78716C">
 </p>
@@ -43,9 +43,9 @@ Nothing to host and no monthly bill. Calls never leave your machine.
 
 ![The desk: a lead after a call, with the recording, the transcript and the outcome](docs/img/desk.png)
 
-## Install (Mac)
+## Install
 
-In Terminal:
+**Mac**, in Terminal:
 
 ```bash
 git clone https://github.com/LevNyyon/nyyon-selldesk
@@ -53,7 +53,15 @@ cd nyyon-selldesk
 ./install.sh
 ```
 
-It installs what is missing (Homebrew, Node, ffmpeg, Whisper, Claude Code) and asks you to log in to your Claude plan. Then
+**Windows**, in PowerShell:
+
+```powershell
+irm https://nyyon.com/selldesk/install.ps1 | iex
+```
+
+It installs what is missing (Mac: Homebrew, Node, ffmpeg, Whisper, Claude Code. Windows: Git, Node, ffmpeg, Whisper, Claude
+Code, through winget, and the desk into a `nyyon-selldesk` folder in your user folder) and asks you to log in to your Claude
+plan. Then
 your browser opens the setup page: your name, email, a password, your company and your first desk. One click makes your CRM
 and that desk and keeps them running in the background, also after a restart.
 
@@ -69,7 +77,7 @@ The next page, **http://localhost:4400/welcome**, walks you through the rest, ea
 
 Or open this folder in Claude Code (or Codex) and say "set me up": it follows `onboarding/` step by step with you.
 
-**What you need:** a Mac (Linux runs it without the installer and the background service: Node 22.15+, ffmpeg, whisper.cpp,
+**What you need:** a Mac or a Windows PC (Linux runs it without the installer and the background service: Node 22.15+, ffmpeg, whisper.cpp,
 Claude Code, then `npm install && node bin/nyyon.mjs onboard`), Chrome for the recorder, and a Claude plan. Optional: a
 Gmail or Google Workspace mailbox, Zoom Phone, an Android phone with [httpSMS](https://httpsms.com).
 

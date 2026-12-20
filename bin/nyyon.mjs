@@ -3,7 +3,7 @@
 //   onboard                    first install in the browser: your details, a password, your first desk, then the next steps
 //   setup                      the same in this terminal (or with --name --email --company --desk [--zoom] --yes)
 //   start                      runs the CRM and every desk (Ctrl+C stops them); a settings change restarts them
-//   service install|remove     keeps them running in the background, also after a restart (macOS)
+//   service install|remove     keeps them running in the background, also after a restart (macOS, Windows)
 //   desk add "<name>"          another desk (another product or market), its own leads and call list
 //   import <desk> <file>       leads from a CSV or JSON file  [--map "Header=field,..."] [--dry]
 //   users add <email> [--name "..."] | remove <email> | list      who can log in (desks and CRM)
@@ -17,6 +17,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { spawn, execFileSync } from 'node:child_process';
 import { createInterface } from 'node:readline/promises';
+import { pathToFileURL } from 'node:url';
 import { ROOT, CONFIG_FILE, config, dataDir, crmUrl, deskUrl } from '../host/config.mjs';
 import { whisperModel } from '../host/ai.mjs';
 import * as S from '../host/setup.mjs';
@@ -26,8 +27,9 @@ const arg = (n, d) => { const i = argv.indexOf(`--${n}`); return i > 0 && argv[i
 const flag = n => argv.includes(`--${n}`);
 const fail = m => { console.error(`\n${m}\n`); process.exit(1); };
 const email = e => S.cleanEmail(e) || fail(`"${e}" does not look like an email address.`);
-const HOOKS = path.join(ROOT, 'host/hooks.mjs'), SERVE = path.join(ROOT, 'host/serve.mjs');
-const openUrl = u => { try { execFileSync(process.platform === 'darwin' ? 'open' : 'xdg-open', [u], { stdio: 'ignore' }); } catch {} };
+// --import takes a URL: a bare Windows path (C:\...) would read as a URL scheme
+const HOOKS = pathToFileURL(path.join(ROOT, 'host/hooks.mjs')).href, SERVE = path.join(ROOT, 'host/serve.mjs');
+const openUrl = u => { try { execFileSync({ darwin: 'open', win32: 'explorer' }[process.platform] || 'xdg-open', [u], { stdio: 'ignore' }); } catch {} };
 
 // questions in this terminal; secret ones are not shown while typed
 let rl;
@@ -80,7 +82,7 @@ async function onboard() {
   if (!flag('no-open')) openUrl(url);
   await made;
   const c = config();
-  if (process.platform === 'darwin' && !flag('no-service')) {
+  if (['darwin', 'win32'].includes(process.platform) && !flag('no-service')) {
     S.serviceInstall();
     console.log(`Set up. It runs in the background now, also after a restart. Your next steps: ${crmUrl(c)}/welcome\nYou can close this window.`);
   } else start();
@@ -93,7 +95,8 @@ function start() {
     const p = spawn(process.execPath, ['--disable-warning=ExperimentalWarning', '--import', HOOKS, SERVE, ...a], { cwd: ROOT, stdio: ['ignore', 'pipe', 'pipe'] });
     const out = d => { const t = String(d).trimEnd().split('\n').map(l => `[${name}] ${l}`).join('\n'); console.log(t); log.write(`${new Date().toISOString()} ${String(d)}`); };
     p.stdout.on('data', out); p.stderr.on('data', out);
-    p.on('exit', code => { kids.delete(name); if (!stopping) { console.log(`[${name}] stopped (${code}), starting it again in 3 s`); setTimeout(() => run(a), 3000); } });
+    // 99: the CRM handed over to the background service (the /welcome page's Run in the background), so this one stops
+    p.on('exit', code => { kids.delete(name); if (code === 99 && !process.env.NYYON_SERVICE) return stop(); if (!stopping) { console.log(`[${name}] stopped (${code}), starting it again in 3 s`); setTimeout(() => run(a), 3000); } });
     kids.set(name, p);
   };
   const all = () => { c = config(); run(['crm']); for (const d of c.desks) run(['desk', d.id]); };
@@ -103,6 +106,7 @@ function start() {
   let seen = fs.statSync(CONFIG_FILE).mtimeMs;
   fs.watchFile(CONFIG_FILE, { interval: 1000 }, async st => { if (!st.mtimeMs || st.mtimeMs === seen) return; seen = st.mtimeMs; console.log('Settings changed, restarting.'); await stopAll(); stopping = false; all(); });
   S.downloadModel(c).catch(() => {});
+  if (process.env.NYYON_SERVICE) fs.writeFileSync(S.PID(), String(process.pid)); // Windows: lets `service remove` stop it
   const stop = () => { stopping = true; for (const p of kids.values()) p.kill(); setTimeout(() => process.exit(0), 500); };
   process.on('SIGINT', stop); process.on('SIGTERM', stop);
   setTimeout(() => console.log(`\nRunning. CRM ${crmUrl(c)}  ${c.desks.map(d => `${d.name} ${deskUrl(c, d)}`).join('  ')}\n`), 1500);
@@ -157,9 +161,10 @@ async function doctor() {
   const c = fs.existsSync(CONFIG_FILE) ? config() : null, ok = (b, t, fix) => console.log(`${b ? '✓' : '✗'} ${t}${!b && fix ? `\n    ${fix}` : ''}`);
   const [maj, min] = process.versions.node.split('.').map(Number), cl = S.claudeState();
   ok(maj > 22 || (maj === 22 && min >= 15), `Node ${process.versions.node}`, 'Needs Node 22.15 or newer: https://nodejs.org');
-  ok(S.has('ffmpeg'), 'ffmpeg (reads the call recordings)', 'macOS: brew install ffmpeg');
-  ok(S.has('whisper-cli'), 'whisper-cli (writes the transcripts, on this computer)', 'macOS: brew install whisper-cpp');
-  ok(cl.installed, 'Claude Code (the AI that reads the calls, on your own plan)', 'curl -fsSL https://claude.ai/install.sh | bash');
+  const W = S.WIN;
+  ok(S.has('ffmpeg'), 'ffmpeg (reads the call recordings)', W ? 'Windows: winget install Gyan.FFmpeg (or run install.ps1 again)' : 'macOS: brew install ffmpeg');
+  ok(S.has('whisper-cli'), 'whisper-cli (writes the transcripts, on this computer)', W ? 'Windows: run install.ps1 again' : 'macOS: brew install whisper-cpp');
+  ok(cl.installed, 'Claude Code (the AI that reads the calls, on your own plan)', W ? 'irm https://claude.ai/install.ps1 | iex' : 'curl -fsSL https://claude.ai/install.sh | bash');
   if (cl.installed) ok(cl.loggedIn, 'Claude Code logged in', 'Run `claude` once and log in');
   if (!c) return ok(false, 'Set up', 'node bin/nyyon.mjs onboard');
   const model = fs.existsSync(whisperModel(c));
@@ -168,7 +173,7 @@ async function doctor() {
   ok(!!c.mail?.smtp?.pass, `Email ${c.mail?.address || ''}`, 'Optional: node bin/nyyon.mjs mail');
   ok(!!c.sms?.httpsms_key, 'Texts (httpSMS)', 'Optional: node bin/nyyon.mjs texts');
   if (cl.installed) ok(cl.mcp, 'Your AI agent can read the desks (MCP)', 'Optional: on the /welcome page, or: claude mcp add --scope user nyyon -- node "$PWD/bin/nyyon.mjs" mcp');
-  if (process.platform === 'darwin') ok(S.serviceOn(), 'Runs in the background', 'Optional: node bin/nyyon.mjs service install');
+  if (['darwin', 'win32'].includes(process.platform)) ok(S.serviceOn(), 'Runs in the background', 'Optional: node bin/nyyon.mjs service install');
   for (const [n, port] of [['CRM', c.crm.port], ...c.desks.map(d => [d.name, d.port])]) {
     let up = false; try { up = (await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(2000) })).status < 500; } catch {}
     ok(up, `${n} answers on ${port}`, 'node bin/nyyon.mjs start (or service install)');

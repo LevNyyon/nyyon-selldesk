@@ -17,7 +17,7 @@ async function input(req) { let s = ''; for await (const ch of req) { s += ch; i
 function checks() {
   const [maj, min] = process.versions.node.split('.').map(Number);
   const free = (() => { try { const s = fs.statfsSync(ROOT); return s.bavail * s.bsize; } catch { return Infinity; } })();
-  return { node: maj > 22 || (maj === 22 && min >= 15), ffmpeg: S.has('ffmpeg'), whisper: S.has('whisper-cli'), claude: S.claudeState(), disk: free > 2e9, mac: process.platform === 'darwin' };
+  return { node: maj > 22 || (maj === 22 && min >= 15), ffmpeg: S.has('ffmpeg'), whisper: S.has('whisper-cli'), claude: S.claudeState(), disk: free > 2e9, mac: process.platform === 'darwin', win: S.WIN };
 }
 
 let open; // this process's handles on the desks' databases
@@ -27,7 +27,7 @@ async function status() {
     owner: c.owner, crm: crmUrl(c), zoomLink: c.zoom || '', mail: c.mail?.address || null, texts: c.sms?.from || null,
     desks: c.desks.map(d => ({ id: d.id, name: d.name, url: deskUrl(c, d), leads: n(desks[d.id], 'SELECT count(*) n FROM leads'),
       recorded: n(desks[d.id], 'SELECT count(*) n FROM calls WHERE audio_key IS NOT NULL'), transcribed: n(desks[d.id], "SELECT count(*) n FROM calls WHERE transcript <> ''") })),
-    zoomApp: fs.existsSync('/Applications/zoom.us.app'), model: S.modelState(c), service: S.serviceOn(), ...checks(),
+    zoomApp: S.zoomInstalled(), model: S.modelState(c), service: S.serviceOn(), ...checks(),
   };
 }
 
@@ -38,8 +38,8 @@ const actions = {
   texts: b => { S.connectTexts(config(), b); return { restart: true }; },
   agent: () => { S.connectAgent(); return {}; },
   user: async ({ email, name }) => { const e = S.cleanEmail(email); if (!e) throw new Error('That does not look like an email address.'); return { email: e, password: await S.setUser(config(), e, name) }; },
-  // started from a terminal: the service takes over, so this one (the parent `start`) stops
-  service: () => { S.serviceInstall(); if (!process.env.NYYON_SERVICE) setTimeout(() => process.kill(process.ppid, 'SIGTERM'), 300); return { restart: true }; },
+  // started from a terminal: the service takes over, so this one exits with 99 and its parent `start` stops the rest
+  service: () => { S.serviceInstall(); if (!process.env.NYYON_SERVICE) setTimeout(() => process.exit(99), 300); return { restart: true }; },
 };
 
 // /welcome, inside the CRM. Returns false for any other path.

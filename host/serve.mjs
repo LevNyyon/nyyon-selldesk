@@ -4,6 +4,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { Readable } from 'node:stream';
 import { d1, r2, ctx } from './cf.mjs';
 import './workers.mjs'; // the Workers-only globals
@@ -48,7 +49,7 @@ if (desk) {
   }
   applyMigrations(env.DB.sqlite, path.join(ROOT, 'apps/crm/migrations'));
   // this install's own people, domains and desks in the CRM's notes, once (a note edited on the System page is kept)
-  const { NOTES } = await import(path.join(ROOT, 'apps/crm/src/lib/knowledge.js'));
+  const { NOTES } = await import(pathToFileURL(path.join(ROOT, 'apps/crm/src/lib/knowledge.js')).href);
   const domains = [...new Set([C.owner.email, C.mail?.address].filter(Boolean).map(e => e.split('@')[1]).filter(d => !NOTES.ingest.value.free_domains.includes(d)))];
   const first = String(C.owner.name || '').split(' ')[0];
   const seed = { agents: first && first !== C.owner.name ? { [first]: [C.owner.name] } : {},
@@ -60,7 +61,7 @@ if (desk) {
   port = C.crm.port;
 }
 
-const mod = await import(path.join(ROOT, `apps/${desk ? 'desk' : 'crm'}/src/index.js`));
+const mod = await import(pathToFileURL(path.join(ROOT, `apps/${desk ? 'desk' : 'crm'}/src/index.js`)).href); // a URL: a bare Windows path would not load
 const app = mod.default;
 
 const local = host => /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(host || '') || /\.localhost(:\d+)?$/.test(host || '');

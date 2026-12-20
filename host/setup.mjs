@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { randomBytes, pbkdf2Sync } from 'node:crypto';
 import { ROOT, CONFIG_FILE, saveConfig, dataDir, applySchema, applyMigrations } from './config.mjs';
 import { whisperModel } from './ai.mjs';
@@ -12,9 +12,10 @@ const key = () => randomBytes(24).toString('base64url');
 export const newPassword = () => { const A = 'abcdefghjkmnpqrstuvwxyz23456789'; return [...randomBytes(16)].map(b => A[b % A.length]).join('').match(/.{4}/g).join('-'); };
 const hash = pw => { const salt = randomBytes(16); return `pbkdf2$20000$${salt.toString('base64')}$${pbkdf2Sync(pw, salt, 20000, 32, 'sha256').toString('base64')}`; };
 export const cleanEmail = e => { const m = String(e || '').trim().toLowerCase(); return /^[^@\s']+@[^@\s']+\.[a-z]{2,}$/.test(m) ? m : null; };
-export const has = cmd => { try { execFileSync('which', [cmd], { stdio: 'ignore' }); return true; } catch { return false; } };
+export const WIN = process.platform === 'win32';
+export const has = cmd => { try { execFileSync(WIN ? 'where' : 'which', [cmd], { stdio: 'ignore' }); return true; } catch { return false; } };
 // this Node by a path that outlives an upgrade (Homebrew's /opt/homebrew/bin/node, not its versioned Cellar folder)
-const NODE = (() => { try { const w = execFileSync('which', ['node'], { encoding: 'utf8' }).trim(); return fs.realpathSync(w) === fs.realpathSync(process.execPath) ? w : process.execPath; } catch { return process.execPath; } })();
+const NODE = WIN ? process.execPath : (() => { try { const w = execFileSync('which', ['node'], { encoding: 'utf8' }).trim(); return fs.realpathSync(w) === fs.realpathSync(process.execPath) ? w : process.execPath; } catch { return process.execPath; } })();
 
 // the databases, opened the same way the apps open them (they also create the tables)
 export async function dbs(c) {
@@ -118,13 +119,18 @@ export function addDesk(c, name) {
   c.desks.push({ id, name, port }); return c.desks.at(-1);
 }
 
-// the background service (macOS): starts at login, restarts if it stops. NYYON_SERVICE tells the install it runs as one.
+// the background service: starts at login (macOS: a LaunchAgent that also restarts it if it stops; Windows: a script in the
+// Startup folder that starts it hidden). NYYON_SERVICE tells the install it runs as one.
 export const PLIST = path.join(os.homedir(), 'Library/LaunchAgents/com.nyyon.selldesk.plist');
 const launchctl = (...a) => { try { execFileSync('launchctl', a, { stdio: 'ignore' }); return true; } catch { return false; } };
 const JOB = () => `gui/${process.getuid()}/com.nyyon.selldesk`;
-export const serviceOn = () => process.platform === 'darwin' && launchctl('print', JOB());
+// ponytail: on Windows nothing restarts it if it stops until the next login; a Task Scheduler task with restart-on-failure if that bites
+const STARTUP = path.join(process.env.APPDATA || os.homedir(), 'Microsoft/Windows/Start Menu/Programs/Startup/Nyyon Selldesk.vbs');
+export const PID = () => path.join(dataDir(), 'service.pid');
+export const serviceOn = () => WIN ? fs.existsSync(STARTUP) : process.platform === 'darwin' && launchctl('print', JOB());
 export function serviceInstall() {
-  if (process.platform !== 'darwin') throw new Error('The background service is for macOS. On Linux, run `node bin/nyyon.mjs start` under systemd or pm2.');
+  if (WIN) return winServiceInstall();
+  if (process.platform !== 'darwin') throw new Error('The background service is for macOS and Windows. On Linux, run `node bin/nyyon.mjs start` under systemd or pm2.');
   const log = path.join(dataDir('logs'), 'service.log'), x = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
   fs.mkdirSync(path.dirname(PLIST), { recursive: true });
   fs.writeFileSync(PLIST, `<?xml version="1.0" encoding="UTF-8"?>
@@ -142,7 +148,27 @@ export function serviceInstall() {
   for (let i = 0; i < 100 && serviceOn(); i++) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 100);
   execFileSync('launchctl', ['bootstrap', `gui/${process.getuid()}`, PLIST]);
 }
-export function serviceRemove() { launchctl('bootout', JOB()); fs.rmSync(PLIST, { force: true }); }
+export function serviceRemove() {
+  if (!WIN) { launchctl('bootout', JOB()); fs.rmSync(PLIST, { force: true }); return; }
+  winKill(); fs.rmSync(STARTUP, { force: true });
+}
+// stops the running Windows service (and its servers), checking first that the saved process id is still a node process
+function winKill() {
+  try { const pid = fs.readFileSync(PID(), 'utf8').trim();
+    if (/node\.exe/i.test(execFileSync('tasklist', ['/FI', `PID eq ${pid}`, '/FO', 'CSV', '/NH'], { encoding: 'utf8' }))) execFileSync('taskkill', ['/PID', pid, '/T', '/F'], { stdio: 'ignore' }); } catch {}
+  fs.rmSync(PID(), { force: true });
+}
+// a VBScript in the Startup folder runs node with no window; UTF-16 so a folder name in any language survives
+function winServiceInstall() {
+  const q = s => `""${s}""`;
+  const vbs = ['Set sh = CreateObject("WScript.Shell")', `sh.CurrentDirectory = "${ROOT}"`, 'sh.Environment("Process")("NYYON_SERVICE") = "1"',
+    `sh.Run "${q(NODE)} ${q(path.join(ROOT, 'bin', 'nyyon.mjs'))} start", 0, False`].join('\r\n') + '\r\n';
+  fs.mkdirSync(path.dirname(STARTUP), { recursive: true });
+  fs.writeFileSync(STARTUP, Buffer.from('\ufeff' + vbs, 'utf16le'));
+  winKill();
+  spawn('wscript.exe', [STARTUP], { detached: true, stdio: 'ignore' }).unref();
+}
+export const zoomInstalled = () => fs.existsSync(WIN ? path.join(process.env.APPDATA || '', 'Zoom/bin/Zoom.exe') : '/Applications/zoom.us.app');
 
 // Claude Code: installed, logged in (it reads the calls), and whether this install is one of its MCP servers
 export function claudeState() {

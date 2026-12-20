@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nyyon Selldesk · Your sales desk and CRM, on your own computer</title>
-<meta name="description" content="A free, open source sales desk and CRM that runs on your own Mac: a lead list with Zoom Phone calls, call recording, transcripts made on your computer, email, meetings and a CRM. The AI is your own Claude plan.">
+<meta name="description" content="A free, open source sales desk and CRM that runs on your own computer, Mac or Windows: a lead list with Zoom Phone calls, call recording, transcripts made on your computer, email, meetings and a CRM. The AI is your own Claude plan.">
 <meta property="og:title" content="Nyyon Selldesk · Your sales desk and CRM, on your own computer">
 <meta property="og:description" content="Lead list, Zoom Phone calls, call recording, local transcripts, email and a CRM. Runs on localhost. The AI is your own Claude plan. MIT licensed.">
 <meta property="og:image" content="https://nyyon.com/selldesk/img/desk.png">
@@ -41,6 +41,8 @@
   .install { margin-top:32px; display:flex; flex-wrap:wrap; gap:12px; align-items:stretch }
   .code { display:flex; align-items:center; gap:14px; background:var(--ink); color:#FAFAF9; border-radius:10px; padding:14px 18px; font:14px/1.5 "JetBrains Mono",ui-monospace,monospace; overflow-x:auto; max-width:100% }
   .code span { color:#A8A29E; user-select:none }
+  .os { display:flex; flex-direction:column; gap:8px; max-width:100%; min-width:0 }
+  .code code { flex:1; min-width:0; overflow-x:auto; white-space:nowrap; scrollbar-width:none }
   .code button { margin-left:6px; background:none; border:1px solid #44403C; color:#D6D3D1; border-radius:6px; padding:4px 10px; font:inherit; font-size:12px; cursor:pointer }
   .code button:hover { border-color:#FAFAF9; color:#FAFAF9 }
   .btns { display:flex; gap:12px; margin-top:16px; flex-wrap:wrap }
@@ -115,9 +117,10 @@
 <main>
 <div class="wrap hero">
   <h1>Your sales desk and CRM, on your own computer.</h1>
-  <p class="sub">A lead list with Zoom Phone calls, a call recorder, transcripts, email from your own mailbox, meetings and a CRM over all of it. It runs on localhost. The AI is the Claude plan you already have, and transcripts are made on your Mac.</p>
+  <p class="sub">A lead list with Zoom Phone calls, a call recorder, transcripts, email from your own mailbox, meetings and a CRM over all of it. It runs on localhost. The AI is the Claude plan you already have, and transcripts are made on your own computer, Mac or Windows.</p>
   <div class="install">
-    <div class="code"><span>$</span><code id="cmd">git clone https://github.com/LevNyyon/nyyon-selldesk &amp;&amp; cd nyyon-selldesk &amp;&amp; ./install.sh</code><button type="button" data-copy="cmd">Copy</button></div>
+    <div class="os"><span class="label">Mac · in Terminal</span><div class="code"><span>$</span><code id="cmd">git clone https://github.com/LevNyyon/nyyon-selldesk &amp;&amp; cd nyyon-selldesk &amp;&amp; ./install.sh</code><button type="button" data-copy="cmd">Copy</button></div></div>
+    <div class="os"><span class="label">Windows · in PowerShell</span><div class="code"><span>&gt;</span><code id="cmdw">irm https://nyyon.com/selldesk/install.ps1 | iex</code><button type="button" data-copy="cmdw">Copy</button></div></div>
   </div>
   <div class="btns">
     <a class="btn solid" href="https://github.com/LevNyyon/nyyon-selldesk">Get it on GitHub</a>
@@ -139,7 +142,7 @@
     <div class="card"><span class="label">01 · Desk</span><h3>Your lead list</h3><p>Outcome tabs (Due, Call booked, Call back, Interested...), next touch dates, notes, an Urgent list and filters. A phone and a laptop show the same desk, live.</p></div>
     <div class="card"><span class="label">02 · Calls</span><h3>Zoom Phone, one click</h3><p>Every lead has a Zoom call button that dials it in Zoom Phone. On a phone, tapping the number dials it.</p></div>
     <div class="card"><span class="label">03 · Recording</span><h3>Both sides, on two channels</h3><p>A small recorder window records your mic and the call's other side separately, so the transcript knows who spoke. A red bar warns you when it is off.</p></div>
-    <div class="card"><span class="label">04 · Transcripts</span><h3>Made on your Mac</h3><p>Whisper writes every transcript on your own computer. Calls never leave your machine.</p></div>
+    <div class="card"><span class="label">04 · Transcripts</span><h3>Made on your computer</h3><p>Whisper writes every transcript on your own computer. Calls never leave your machine.</p></div>
     <div class="card"><span class="label">05 · Call reading</span><h3>Claude scores every call</h3><p>Did a live person answer, was it the decision maker, did they want to understand the offer, did they want to hear more. One line of why, on your own Claude plan.</p></div>
     <div class="card"><span class="label">06 · CRM</span><h3>Every desk in one place</h3><p>Conversations, a drag and drop pipeline, meetings, stats per caller and a searchable library of every recording.</p></div>
     <div class="card"><span class="label">07 · Email</span><h3>From your own mailbox</h3><p>Send from a lead's row with your templates. Replies from leads show up on the desk and in the CRM.</p></div>
@@ -154,7 +157,7 @@
   <div class="steps">
     <div class="step"><span class="n">01</span><h3>Call</h3><p>Click Zoom call on a lead. Zoom Phone dials, and the desk opens a call for you.</p></div>
     <div class="step"><span class="n">02</span><h3>Record</h3><p>The recorder hears your mic on one channel and the call on the other, until you mark the lead.</p></div>
-    <div class="step"><span class="n">03</span><h3>Transcribe</h3><p>Whisper turns it into text on your Mac, each line labeled you or them, echo from your speakers removed.</p></div>
+    <div class="step"><span class="n">03</span><h3>Transcribe</h3><p>Whisper turns it into text on your computer, each line labeled you or them, echo from your speakers removed.</p></div>
     <div class="step"><span class="n">04</span><h3>Read</h3><p>The CRM picks it up every five minutes and Claude reads it, on the plan you already pay for.</p></div>
   </div>
   <div class="ticks"><span class="tick">✓ Live person</span><span class="tick">✓ Decision maker</span><span class="tick">✓ Wanted to understand</span><span class="tick">✓ Wanted to hear more</span></div>
@@ -196,22 +199,22 @@
 
 <section id="install"><div class="wrap">
   <p class="label">What you need</p>
-  <h2>A Mac, a Claude plan, and Zoom Phone for calling.</h2>
+  <h2>A Mac or Windows PC, a Claude plan, and Zoom Phone for calling.</h2>
   <table>
-    <tr><th>Computer</th><td>A Mac. The recorder hears the call's side on macOS 14.2 or later with Chrome 141 or later. <span class="m">Linux runs from the terminal; see the README.</span></td></tr>
-    <tr><th>AI</th><td>A Claude plan (Pro or Max) with Claude Code. The install script installs it and asks you to log in. <span class="m">No API key.</span></td></tr>
+    <tr><th>Computer</th><td>A Mac or a Windows PC, with Chrome for the recorder. On a Mac it hears the call's side on macOS 14.2 or later with Chrome 141 or later. <span class="m">Linux runs from the terminal; see the README.</span></td></tr>
+    <tr><th>AI</th><td>A Claude plan (Pro or Max) with Claude Code. The installer installs it and asks you to log in. <span class="m">No API key.</span></td></tr>
     <tr><th>Calls</th><td>Zoom Phone, for calling from the desk. <span class="m">The desk works without it; you just dial another way.</span></td></tr>
     <tr><th>Disk</th><td>About 2 GB free, for the speech model (downloaded once).</td></tr>
-    <tr><th>Installed for you</th><td class="mono" style="font-size:14px">Homebrew · Node 22.15+ · ffmpeg · whisper.cpp · Claude Code</td></tr>
+    <tr><th>Installed for you</th><td class="mono" style="font-size:14px">Mac: Homebrew · Node 22.15+ · ffmpeg · whisper.cpp · Claude Code<br>Windows: Git · Node · ffmpeg · whisper.cpp · Claude Code (through winget)</td></tr>
     <tr><th>Your data</th><td>One folder, <code class="mono">data/</code>: SQLite databases and recordings on your disk. Nothing is sent anywhere except your own mail server, and your own phone if you turn on texts.</td></tr>
     <tr><th>With an agent</th><td>Open the folder in Claude Code or Codex and say "set me up". The repo is laid out for agents (AGENTS.md and numbered onboarding steps), so it runs the same setup, one question at a time.</td></tr>
   </table>
 
   <div class="cta">
     <p class="label">Install</p>
-    <h2>Run one line in Terminal.</h2>
+    <h2>Run one line.</h2>
     <p>It installs what is missing, asks you to log in to Claude and opens the setup page in your browser.</p>
-    <div class="install"><div class="code"><span>$</span><code id="cmd2">git clone https://github.com/LevNyyon/nyyon-selldesk &amp;&amp; cd nyyon-selldesk &amp;&amp; ./install.sh</code><button type="button" data-copy="cmd2">Copy</button></div></div>
+    <div class="install"><div class="os"><span class="label">Mac · in Terminal</span><div class="code"><span>$</span><code id="cmd2">git clone https://github.com/LevNyyon/nyyon-selldesk &amp;&amp; cd nyyon-selldesk &amp;&amp; ./install.sh</code><button type="button" data-copy="cmd2">Copy</button></div></div><div class="os"><span class="label">Windows · in PowerShell</span><div class="code"><span>&gt;</span><code id="cmdw2">irm https://nyyon.com/selldesk/install.ps1 | iex</code><button type="button" data-copy="cmdw2">Copy</button></div></div></div>
     <div class="btns"><a class="btn solid" href="https://github.com/LevNyyon/nyyon-selldesk">Get it on GitHub</a><a class="btn line" href="https://github.com/LevNyyon/nyyon-selldesk#readme">Read the README</a></div>
   </div>
 </div></section>

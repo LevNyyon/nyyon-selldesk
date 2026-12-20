@@ -7,7 +7,7 @@
 | Someone leaves | `node bin/nyyon.mjs users remove <email>` (their calls stay) |
 | Tap to call from a phone on the same Wi-Fi | `node bin/nyyon.mjs phones on` (prints the addresses), `phones off` to stop |
 | A desk's buttons, email templates, meeting texts, country code | Edit `data/desks/<id>/desk.config.json`, then restart |
-| Restart | Mac with the service: `node bin/nyyon.mjs service install` again. Otherwise Ctrl+C and `node bin/nyyon.mjs start` |
+| Restart | Mac or Windows with the service: `node bin/nyyon.mjs service install` again. Otherwise Ctrl+C and `node bin/nyyon.mjs start` |
 | Something broken | `node bin/nyyon.mjs doctor`, then the logs in `data/logs/` (`crm.log`, `desk-<id>.log`, `service.log`) |
 | Backup | Copy `data/` and `nyyon.json` somewhere safe |
 | Update this folder | `git pull`, `npm install`, restart. Their data is untouched. |

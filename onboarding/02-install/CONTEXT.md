@@ -15,11 +15,11 @@ One question at a time.
 Either way works:
 
 - **The browser (best for them):** `node bin/nyyon.mjs onboard` opens http://localhost:4400/setup. They fill in the same
-  questions and pick their own password there. On a Mac it then installs the background service and opens
+  questions and pick their own password there. On a Mac or Windows it then installs the background service and opens
   http://localhost:4400/welcome. Keep the terminal open until it prints that it is set up.
 - **Here:** `node bin/nyyon.mjs setup --name "..." --email ... --company "..." --desk "..." [--zoom URL] --yes`. It prints a
   password once and saves it in `data/first-login.txt`. Tell them once, never again. Then `node bin/nyyon.mjs service install`
-  (Mac; elsewhere `node bin/nyyon.mjs start` in a terminal tab).
+  (Mac, Windows; elsewhere `node bin/nyyon.mjs start` in a terminal tab).
 
 ## Outputs
 `nyyon.json` (settings, only they can read it), `data/` (the CRM's and the desk's databases), the transcription model
