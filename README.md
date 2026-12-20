@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://levnyyon.github.io/nyyon-selldesk/">
+  <a href="https://nyyon.com/selldesk/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="docs/brand/selldesk-wordmark-white.png">
       <img src="docs/brand/selldesk-wordmark.png" alt="Nyyon Selldesk" width="320">
@@ -15,7 +15,7 @@ Nothing to host and no monthly bill. Calls never leave your machine.
 </p>
 
 <p align="center">
-  <a href="https://levnyyon.github.io/nyyon-selldesk/"><img alt="Website" src="https://img.shields.io/badge/site-selldesk-0A0A0A"></a>
+  <a href="https://nyyon.com/selldesk/"><img alt="Website" src="https://img.shields.io/badge/site-selldesk-0A0A0A"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0A0A0A"></a>
   <img alt="macOS" src="https://img.shields.io/badge/runs%20on-macOS-78716C?logo=apple&logoColor=white">
   <img alt="Node 22.15+" src="https://img.shields.io/badge/node-22.15%2B-78716C?logo=nodedotjs&logoColor=white">
